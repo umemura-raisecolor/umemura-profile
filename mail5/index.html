@@ -340,84 +340,82 @@
   }
 
   /* =========================================
-     登録フォーム（クロージング）
+     登録フォーム（画像の上に入力欄を重ねる）
   ========================================= */
   .join {
-    background: var(--forest);
+    --u: calc(min(100vw, 480px) / 1449);
+    position: relative;
+    aspect-ratio: 1449 / 2576;
+    background: #0c3523 url("join.jpg") center / 100% 100% no-repeat;
     color: #fff;
-    padding: 88px 28px 64px;
-    text-align: center;
+    padding: 0;
   }
-  .join .sec-title {
-    color: #fff;
-    font-size: 26px;
-    margin-bottom: 16px;
-  }
-  .join-lead {
+  .join-form { position: absolute; inset: 0; }
+  .join-form input#n,
+  .join-form input#m {
+    position: absolute;
+    left: calc(var(--u) * 160);
+    width: calc(var(--u) * 1130);
+    height: calc(var(--u) * 150);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 calc(var(--u) * 46);
     font-family: var(--sans);
-    font-size: 13.5px;
-    line-height: 1.9;
-    color: rgba(255, 255, 255, 0.8);
-    margin: 0 0 36px;
-  }
-  .form-card {
-    background: var(--white);
-    color: var(--ink);
-    padding: 32px 24px;
-    text-align: left;
-    border-top: 3px solid var(--gold);
-  }
-  label {
-    display: block;
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--forest);
-    margin: 0 0 8px;
-  }
-  input {
-    width: 100%;
-    font-family: var(--sans);
-    font-size: 15px;
-    padding: 13px 14px;
-    border: 1px solid #d5ccb8;
-    border-radius: 0;
-    background: #fcfaf5;
-    color: var(--ink);
-    margin: 0 0 22px;
+    font-size: max(16px, calc(var(--u) * 46));
+    color: #1c1c1c;
+    background: #fcfbf8;
+    border: 1.5px solid #dcc9a0;
+    border-radius: calc(var(--u) * 8);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color .2s, box-shadow .2s;
   }
-  input:focus { border-color: var(--forest); background: #fff; }
-  .consent {
+  .join-form input#n { top: calc(var(--u) * 1118); }
+  .join-form input#m { top: calc(var(--u) * 1424); }
+  .join-form input#n::placeholder,
+  .join-form input#m::placeholder { color: #8c8c8c; opacity: 1; }
+  .join-form input#n:focus,
+  .join-form input#m:focus {
+    border-color: #b4955e;
+    box-shadow: 0 0 0 3px rgba(180, 149, 94, 0.28);
+    background: #fff;
+  }
+  .join-btn {
+    position: absolute;
+    left: calc(var(--u) * 160);
+    top: calc(var(--u) * 1813);
+    width: calc(var(--u) * 1130);
+    height: calc(var(--u) * 172);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
     font-family: var(--sans);
-    font-size: 11.5px;
-    line-height: 1.75;
-    color: var(--muted);
-    margin: 0 0 6px;
+    font-size: max(16px, calc(var(--u) * 54));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0e3a26;
+    background: linear-gradient(120deg, #f2dc98 0%, #e6c677 55%, #cfa75a 100%);
+    border: 1.5px solid #e2cb8a;
+    border-radius: calc(var(--u) * 8);
+    box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(150, 115, 40, 0.28);
+    cursor: pointer;
+    transition: filter .2s, transform .2s;
+    -webkit-tap-highlight-color: transparent;
   }
-  .join .btn {
-    margin-top: 18px;
-    max-width: 100%;
-  }
+  .join-btn:hover { filter: brightness(1.04); }
+  .join-btn:active { transform: translateY(1px); }
+  .join-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .join-btn:disabled { opacity: .6; cursor: default; }
   #msg {
+    position: absolute;
+    left: calc(var(--u) * 160);
+    width: calc(var(--u) * 1130);
+    top: calc(var(--u) * 2130);
+    margin: 0;
     font-family: var(--sans);
-    font-size: 12px;
-    color: #9e472a;
+    font-size: max(13px, calc(var(--u) * 38));
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.92);
     text-align: center;
-    margin: 12px 0 0;
-    min-height: 18px;
-  }
-
-  footer {
-    background: var(--forest-deep);
-    color: rgba(255, 255, 255, 0.55);
-    text-align: center;
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    padding: 28px 24px;
   }
 
   /* スクロールフェード */
@@ -530,22 +528,17 @@
 
   <!-- 登録フォーム -->
   <section class="join" id="join">
-    <div class="eyebrow center r">Free Registration</div>
-    <h2 class="sec-title center r">まずは、5日間だけ。</h2>
-    <p class="join-lead r">これからの働き方を考える、小さなきっかけに。<br>無料メール講座をお受け取りください。</p>
-    <form class="form-card r" onsubmit="send(event)">
-      <label for="n">お名前（呼び名でも大丈夫です）</label>
-      <input id="n" required autocomplete="name" placeholder="例：えみ">
-      <label for="m">メールアドレス</label>
-      <input id="m" type="email" required autocomplete="email" placeholder="example@email.com">
+    <h2 class="sr">まずは、5日間だけ。</h2>
+    <p class="sr">これからの働き方を考える、小さなきっかけに。無料メール講座をお受け取りください。</p>
+    <form class="join-form" onsubmit="send(event)">
+      <input id="n" required autocomplete="name" placeholder="例：梅村 恵美" aria-label="お名前">
+      <input id="m" type="email" required autocomplete="email" placeholder="example@email.com" aria-label="メールアドレス">
       <input id="w" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <p class="consent">ご登録いただいた方には、講座のあとも、お役立ち情報やご案内のメールをお届けします。配信はいつでも停止できます。</p>
-      <button class="btn" type="submit">無料で講座を受け取る</button>
-      <p id="msg"></p>
+      <p class="sr">ご登録いただいた方には、講座のあとも、お役立ち情報やご案内のメールをお届けします。配信はいつでも停止できます。</p>
+      <button class="join-btn" type="submit">無料で講座を受け取る</button>
+      <p id="msg" role="status" aria-live="polite"></p>
     </form>
   </section>
-
-  <footer>© 梅村恵美 / RAISECOLOR</footer>
 </main>
 
 <script>
