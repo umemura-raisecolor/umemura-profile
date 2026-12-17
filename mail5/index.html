@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>5日間の無料メール講座｜梅村恵美</title>
+<style>
+  :root {
+    --forest: #0c3b28;
+    --forest-deep: #07261a;
+    --gold: #b8964e;
+    --gold-light: #e8cfa0;
+    --cream: #fbf6ea;
+    --white: #ffffff;
+    --ink: #1a2e25;
+    --muted: #5a6b63;
+    --line: rgba(184, 150, 78, 0.28);
+    --serif: "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    --sans: "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #1a1f1c;
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--cream);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  section {
+    position: relative;
+    padding: 80px 28px;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+
+  p { margin: 0 0 18px; font-size: 15.5px; }
+  .sans { font-family: var(--sans); }
+  .nb { display: inline-block; }
+
+  /* 共通：雑誌風セクション見出し */
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow.center { justify-content: center; }
+  .eyebrow::before,
+  .eyebrow.center::after {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+
+  .sec-title {
+    font-size: 24px;
+    color: var(--forest);
+    margin-bottom: 36px;
+  }
+  .sec-title.center { text-align: center; }
+
+  /* ボタン */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 320px;
+    margin: 24px auto 0;
+    padding: 16px 24px;
+    border: 1px solid var(--gold-light);
+    background: linear-gradient(135deg, #f3dca4 0%, #c8a258 100%);
+    color: var(--forest-deep);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .btn:hover { transform: translateY(-2px); opacity: 0.94; }
+  .btn::after { content: "→"; font-size: 16px; transition: transform 0.3s ease; }
+  .btn:hover::after { transform: translateX(4px); }
+
+  .small-note {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+    margin: 14px 0 0;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* =========================================
+     ファーストビュー（お気に入りの雰囲気を維持）
+  ========================================= */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fv { padding: 0; background: var(--forest); }
+  .hero img { display: block; width: 100%; }
+  .cta {
+    background: var(--forest);
+    color: #fff;
+    padding: 36px 28px 56px;
+    text-align: center;
+    border-top: 1px solid rgba(232, 207, 160, 0.25);
+  }
+  .cta .lead {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--gold-light);
+    margin: 0 0 12px;
+  }
+  .cta h2 {
+    font-size: 28px;
+    color: #fff;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  /* =========================================
+     はじめに（エディトリアル・レター風）
+  ========================================= */
+  .honest {
+    background: var(--cream);
+    padding: 88px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .honest-box {
+    position: relative;
+    padding: 36px 24px;
+    border-left: 2px solid var(--gold);
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .honest .big {
+    font-size: 20px;
+    color: var(--forest);
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.06em;
+  }
+  .honest p {
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--ink);
+  }
+  .honest .accent {
+    color: var(--forest);
+    font-weight: 600;
+    font-size: 16.5px;
+    margin: 28px 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* =========================================
+     こんな思いを抱えていませんか？（洗練リスト）
+  ========================================= */
+  .who {
+    background: var(--white);
+    padding: 84px 28px;
+  }
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .check-list .num {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+  .who-footer {
+    margin: 36px 0 0;
+    padding: 24px 20px;
+    background: var(--cream);
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  /* =========================================
+     5日間の中身（タイムライン＆カード）
+  ========================================= */
+  .days {
+    background: var(--forest);
+    color: #fff;
+    padding: 88px 26px;
+  }
+  .days .sec-title { color: #fff; margin-bottom: 44px; }
+  .days-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(232, 207, 160, 0.3);
+  }
+  .day-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(232, 207, 160, 0.22);
+    padding: 24px 22px;
+  }
+  .day-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 30px;
+    width: 9px;
+    height: 9px;
+    background: var(--gold-light);
+    border: 2px solid var(--forest);
+    border-radius: 50%;
+  }
+  .day-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .day-item h3 {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .day-item p {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+  }
+
+  /* =========================================
+     5日間を終えるころには（ナンバーグリッド）
+  ========================================= */
+  .after {
+    background: var(--cream);
+    padding: 84px 28px;
+  }
+  .after-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .after-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 22px 22px 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .after-card .idx {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 34px;
+    text-align: center;
+  }
+  .after-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  /* =========================================
+     プロフィール（マガジン・ポートレート）
+  ========================================= */
+  .me {
+    background: var(--white);
+    padding: 84px 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .portrait-frame {
+    position: relative;
+    margin: 0 0 36px;
+    padding: 10px;
+    border: 1px solid var(--line);
+  }
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+  .profile-name {
+    font-size: 24px;
+    color: var(--forest);
+    margin: 0 0 4px;
+    letter-spacing: 0.08em;
+  }
+  .profile-sub {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin: 0 0 26px;
+    line-height: 1.8;
+  }
+  .me .body-copy {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 2;
+    color: #36453e;
+  }
+  .me .body-copy p { font-size: 14px; margin-bottom: 16px; }
+  .me .quote {
+    margin: 24px 0 0;
+    padding: 18px 14px;
+    border-left: 2px solid var(--forest);
+    background: var(--cream);
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--forest);
+    line-height: 1.85;
+  }
+
+  /* =========================================
+     よくある質問
+  ========================================= */
+  .faq {
+    background: var(--cream);
+    padding: 80px 28px;
+  }
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 2px;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--forest);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    line-height: 1.6;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "＋";
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "－"; }
+  details p {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 14px 0 0;
+    padding-right: 12px;
+  }
+
+  /* =========================================
+     登録フォーム（クロージング）
+  ========================================= */
+  .join {
+    background: var(--forest);
+    color: #fff;
+    padding: 88px 28px 64px;
+    text-align: center;
+  }
+  .join .sec-title {
+    color: #fff;
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  .join-lead {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 0 36px;
+  }
+  .form-card {
+    background: var(--white);
+    color: var(--ink);
+    padding: 32px 24px;
+    text-align: left;
+    border-top: 3px solid var(--gold);
+  }
+  label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--forest);
+    margin: 0 0 8px;
+  }
+  input {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 15px;
+    padding: 13px 14px;
+    border: 1px solid #d5ccb8;
+    border-radius: 0;
+    background: #fcfaf5;
+    color: var(--ink);
+    margin: 0 0 22px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus { border-color: var(--forest); background: #fff; }
+  .consent {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .join .btn {
+    margin-top: 18px;
+    max-width: 100%;
+  }
+  #msg {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: #9e472a;
+    text-align: center;
+    margin: 12px 0 0;
+    min-height: 18px;
+  }
+
+  footer {
+    background: var(--forest-deep);
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    padding: 28px 24px;
+  }
+
+  /* スクロールフェード */
+  .js .r {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .js .r.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .r { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- ファーストビュー -->
+  <section class="fv">
+    <h1 class="sr">SNSをがんばっても、仕事につながらないあなたへ。50代から、自分らしい仕事をつくりたい方へ</h1>
+    <div class="hero">
+      <img src="fv.jpg" alt="SNSをがんばっても、仕事につながらないあなたへ。50代から、自分らしい仕事をつくりたい方へ">
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <p class="lead">発信・営業・これからの働き方を整える</p>
+    <h2>5日間の<br>無料メール講座</h2>
+    <a class="btn" href="#join">無料で講座を受け取る</a>
+    <p class="small-note">毎日1通、メールでお届けします<br>配信はいつでも停止できます</p>
+  </section>
+
+  <!-- はじめに -->
+  <section class="honest">
+    <div class="eyebrow r">Message</div>
+    <div class="honest-box r">
+      <p class="big">正直にお伝えします。</p>
+      <p>あなたの仕事が、<br>これからどう動いていくのか。<br>売上につながるのか、<br>前向きに一歩を踏み出せるのか。<br>それは、私にもお約束できません。</p>
+      <p>だって、最後に動くのは、<br>あなた自身だから。</p>
+      <p class="accent">でも、そのために必要な<br>土台と道筋なら、お渡しできます。<br>そして、一緒に<br>成長していくことができます。</p>
+      <p>もし今、売上が上がらなくて、<br>何をやればいいのか分からず、<br>迷子になっているとしたら。</p>
+      <p>それを、根性で乗り切ろうと<br>しなくて大丈夫です。<br>必要なのは、成功の法則にそった<br>「型」を、手に入れること。</p>
+      <p style="margin-bottom:0">止まっている理由さえ分かれば、<br>次の一歩は、自然と決まります。<br>この5日間は、そのための時間です。</p>
+    </div>
+  </section>
+
+  <!-- こんな思いを抱えていませんか？ -->
+  <section class="who">
+    <div class="eyebrow center r">For You</div>
+    <h2 class="sec-title center r">こんな思いを<br>抱えていませんか？</h2>
+    <ul class="check-list r">
+      <li><span class="num">01</span><span>投稿を始めても、いつも途中で手が止まってしまう</span></li>
+      <li><span class="num">02</span><span>自分に何ができるのか、うまく言葉にできない</span></li>
+      <li><span class="num">03</span><span>「私なんかがお金をいただいていいのかな…」と気が引けてしまう</span></li>
+      <li><span class="num">04</span><span>売り込むのが苦手で、自分から声をかけられない</span></li>
+      <li><span class="num">05</span><span>これからの働き方は、誰かに言われるのではなく自分で決めていきたい</span></li>
+    </ul>
+    <p class="who-footer r">ひとつでも「私のことかも」と感じたなら、<br>ぜひこの5日間を受け取ってみてください。</p>
+  </section>
+
+  <!-- 5日間、毎日届く中身 -->
+  <section class="days">
+    <div class="eyebrow center r">Curriculum</div>
+    <h2 class="sec-title center r">5日間、毎日届く中身</h2>
+    <div class="days-stack">
+      <article class="day-item r">
+        <span class="day-label">DAY 01</span>
+        <h3>なぜ私たちは「SNS」が続かないのか？<span class="nb">原因は〇〇でした</span></h3>
+        <p>毎日投稿しようとして、手が止まる。それはあなたの意志が弱いからではなく、脳のある仕組みが関係しています。まずはその正体を一緒にひも解きます。</p>
+      </article>
+      <article class="day-item r">
+        <span class="day-label">DAY 02</span>
+        <h3>継続力は「気合い」ではなく、<span class="nb">〇〇で上げる</span></h3>
+        <p>がんばる量を増やす必要はありません。気合いや根性に頼らず、歯磨きのように自然と続けられる形をつくります。</p>
+      </article>
+      <article class="day-item r">
+        <span class="day-label">DAY 03</span>
+        <h3>これからのAI時代、逆に「50代・60代」が<span class="nb">強くなる〇〇な理由</span></h3>
+        <p>「AIについていけない…」と焦らなくて大丈夫。あなたがこれまで積み重ねてきた人生経験が、これからの時代いちばんの価値になります。</p>
+      </article>
+      <article class="day-item r">
+        <span class="day-label">DAY 04</span>
+        <h3>「私なんかが…」を手放す。お金をいただくのが<span class="nb">怖くなくなる〇〇の考え方</span></h3>
+        <p>値段をつける前に、ぜひ知っておいてほしいことがあります。売り込みが苦手な人ほど、自然と選ばれる理由をお話しします。</p>
+      </article>
+      <article class="day-item r">
+        <span class="day-label">DAY 05</span>
+        <h3>第2の人生を謳歌するために、<span class="nb">今日からやめる〇〇のこと</span></h3>
+        <p>あれもこれも抱え込まない。これからの大切な時間を「本当にやりたいこと」に使うための、最後の一通です。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5日間を終えるころには -->
+  <section class="after">
+    <div class="eyebrow center r">After 5 Days</div>
+    <h2 class="sec-title center r">5日間を終えるころには</h2>
+    <div class="after-grid">
+      <div class="after-card r"><span class="idx">1</span><p>発信が止まっていた「本当の理由」が分かり、ホッとできる</p></div>
+      <div class="after-card r"><span class="idx">2</span><p>気合いに頼らない、あなただけの続け方が見つかる</p></div>
+      <div class="after-card r"><span class="idx">3</span><p>これまでの経験を「仕事の材料」として見られるようになる</p></div>
+      <div class="after-card r"><span class="idx">4</span><p>今日からやめることが、ひとつスッキリ決まる</p></div>
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <section class="me">
+    <div class="eyebrow center r">Profile</div>
+    <h2 class="sec-title center r">この講座を書いている人</h2>
+    <div class="portrait-frame r">
+      <img src="profile.jpg" alt="梅村恵美">
+    </div>
+    <p class="profile-name r">梅村 恵美 <span style="font-size:13px;font-family:var(--sans);color:var(--muted);">（ライズカラー）</span></p>
+    <p class="profile-sub r">海外ブランドの店頭販売 ／ 電話営業20年以上<br>営業代行・経営コンサルタント</p>
+    <div class="body-copy r">
+      <p>はじめまして、梅村です。</p>
+      <p>海外ブランドの店頭販売を経て、テレアポ・電話営業の仕事を20年以上続けてきました。</p>
+      <p>ご存じの通り、<br>電話では顔も表情も見えません。<br>そう、届けられるのは、<br>声と言葉だけなんです。</p>
+      <p>これが不思議なもので、こちらが一生懸命売り込むほど、ガチャッ、ガチャッと電話は切られてしまいます。</p>
+      <p>逆に、「この人、私のことを分かってくれてるな」と感じてもらえたとき。<br>そう、ラポール（信頼関係）ができたとき、すっと話が前に進むんです。</p>
+      <p>その後、営業代行の会社を立ち上げて、起業を目指す方々の商品づくりや発信にも、たくさん関わってきました。</p>
+    </div>
+    <p class="quote r"><span class="nb">営業が苦手な方にも、</span><br><span class="nb">ちゃんとできるやり方があります。</span><br><span class="nb">20年以上の現場で体得してきたことを、</span><br><span class="nb">ありのままお伝えします。</span></p>
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="faq">
+    <div class="eyebrow center r">Q &amp; A</div>
+    <h2 class="sec-title center r">よくある質問</h2>
+    <div class="faq-list">
+      <details class="r">
+        <summary>本当に無料ですか？</summary>
+        <p>はい、5日間のメール講座は完全無料です。<br>※メール受信にかかる通信料のみご負担ください。</p>
+      </details>
+      <details class="r">
+        <summary>SNSをほとんど使っていなくても大丈夫ですか？</summary>
+        <p>はい、大丈夫です。これから始める方にもスッと入ってくる内容にしています。</p>
+      </details>
+      <details class="r">
+        <summary>メールはいつ届きますか？</summary>
+        <p>1通目は登録してすぐ、2通目からは毎朝7時ごろにお届けします。朝のコーヒータイムなどに気楽に読んでください。</p>
+      </details>
+      <details class="r">
+        <summary>途中でやめられますか？</summary>
+        <p>はい。メールの一番下にあるリンクから、いつでも1タップで停止できます。</p>
+      </details>
+      <details class="r">
+        <summary>何かを無理に売り込まれますか？</summary>
+        <p>無理な売り込みはありません。5日目の最後に、読者様限定の「自己紹介LP制作」のご案内を少しだけ添えていますが、申し込まなくても講座は最後まで気持ちよく読んでいただけます。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 登録フォーム -->
+  <section class="join" id="join">
+    <div class="eyebrow center r">Free Registration</div>
+    <h2 class="sec-title center r">まずは、5日間だけ。</h2>
+    <p class="join-lead r">これからの働き方を考える、小さなきっかけに。<br>無料メール講座をお受け取りください。</p>
+    <form class="form-card r" onsubmit="event.preventDefault();document.getElementById('msg').textContent='ただいま受付の準備中です。まだ登録はされていません。'">
+      <label for="n">お名前（呼び名でも大丈夫です）</label>
+      <input id="n" required autocomplete="name" placeholder="例：えみ">
+      <label for="m">メールアドレス</label>
+      <input id="m" type="email" required autocomplete="email" placeholder="example@email.com">
+      <p class="consent">ご登録いただいた方には、講座のあとも、お役立ち情報やご案内のメールをお届けします。配信はいつでも停止できます。</p>
+      <button class="btn" type="submit">無料で講座を受け取る</button>
+      <p id="msg"></p>
+    </form>
+  </section>
+
+  <footer>© 梅村恵美 / RAISECOLOR</footer>
+</main>
+
+<script>
+  document.documentElement.classList.add('js');
+  const o = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); o.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.r').forEach(e => o.observe(e));
+</script>
+</body>
+</html>
