@@ -204,47 +204,139 @@
   .me img { display: block; width: 100%; height: auto; }
 
   /* =========================================
-     よくある質問
+     よくある質問（押すと答えが開く）
   ========================================= */
   .faq {
-    background: var(--cream);
-    padding: 80px 28px;
+    --u: calc(min(100vw, 480px) / 1449);
+    background: #faf6ea;
+    padding: 0 0 calc(var(--u) * 70);
   }
-  .faq-list {
-    border-top: 1px solid var(--line);
-  }
-  details {
-    border-bottom: 1px solid var(--line);
-    padding: 20px 2px;
-  }
-  summary {
+  .faq img { display: block; width: 100%; height: auto; }
+  .qa-q {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--forest);
-    list-style: none;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .qa-q:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  /* 1枚目だけ、画像の下端を枠線で閉じる */
+  .qa-bottom {
+    display: block;
+    box-sizing: border-box;
+    margin: 0 0 calc(var(--u) * 22) calc(var(--u) * 96);
+    width: calc(var(--u) * 1257);
+    height: calc(var(--u) * 46);
+    background: #fff;
+    border: calc(var(--u) * 4) solid #d0bb8c;
+    border-top: 0;
+    border-radius: 0 0 calc(var(--u) * 50) calc(var(--u) * 50);
+    box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 24) rgba(160, 130, 70, 0.16);
+  }
+  /* 開いたら「＋」を「－」に */
+  .qa-sign {
+    position: absolute;
+    left: 87.3%;
+    top: calc(var(--u) * var(--cy));
+    width: calc(var(--u) * 92);
+    height: calc(var(--u) * 92);
+    margin: calc(var(--u) * -46) 0 0 calc(var(--u) * -46);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 0 0 calc(var(--u) * 4.5) #b4955e;
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+  }
+  .qa-sign::after {
+    content: "";
+    position: absolute;
+    left: 28%;
+    right: 28%;
+    top: 50%;
+    height: calc(var(--u) * 5);
+    margin-top: calc(var(--u) * -2.5);
+    border-radius: 3px;
+    background: #b4955e;
+  }
+  .qa-q[aria-expanded="true"] .qa-sign { opacity: 1; }
+  /* 答え */
+  .qa-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows .35s ease, visibility 0s linear .35s;
+  }
+  .qa-q[aria-expanded="true"] + .qa-a {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .35s ease, visibility 0s;
+  }
+  .qa-a-wrap { overflow: hidden; min-height: 0; }
+  .qa-a-box {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    line-height: 1.6;
+    align-items: flex-start;
+    gap: calc(var(--u) * 26);
+    margin: calc(var(--u) * 18) calc(var(--u) * 96) calc(var(--u) * 34);
+    padding: calc(var(--u) * 40) calc(var(--u) * 44);
+    background: #f9f5e9;
+    border: 1.5px solid #e3d6b4;
+    border-radius: calc(var(--u) * 40);
   }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: "＋";
-    color: var(--gold);
-    font-size: 18px;
-    font-weight: 400;
-    flex-shrink: 0;
+  .qa-a-box::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--u) * -14);
+    left: 50%;
+    width: calc(var(--u) * 26);
+    height: calc(var(--u) * 26);
+    margin-left: calc(var(--u) * -13);
+    background: #f9f5e9;
+    border-left: 1.5px solid #e3d6b4;
+    border-top: 1.5px solid #e3d6b4;
+    transform: rotate(45deg);
   }
-  details[open] summary::after { content: "－"; }
-  details p {
+  .qa-badge {
+    flex: 0 0 auto;
+    width: calc(var(--u) * 78);
+    height: calc(var(--u) * 78);
+    min-width: 26px;
+    min-height: 26px;
+    border-radius: 50%;
+    background: #447c5f;
+    color: #fff;
     font-family: var(--sans);
-    font-size: 13.5px;
-    line-height: 1.9;
-    color: var(--muted);
-    margin: 14px 0 0;
-    padding-right: 12px;
+    font-weight: 700;
+    font-size: max(14px, calc(var(--u) * 42));
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qa-a-box p {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: max(14px, calc(var(--u) * 40));
+    font-weight: 700;
+    line-height: 1.8;
+    color: #111;
+  }
+  .qa-a-box small {
+    display: block;
+    margin-top: 4px;
+    font-size: max(12px, calc(var(--u) * 33));
+    font-weight: 400;
+    color: #333;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qa-a, .qa-q[aria-expanded="true"] + .qa-a, .qa-sign { transition: none; }
   }
 
   /* =========================================
@@ -386,29 +478,53 @@
 
   <!-- よくある質問 -->
   <section class="faq">
-    <div class="eyebrow center r">Q &amp; A</div>
-    <h2 class="sec-title center r">よくある質問</h2>
-    <div class="faq-list">
-      <details class="r">
-        <summary>本当に無料ですか？</summary>
-        <p>はい、5日間のメール講座は完全無料です。<br>※メール受信にかかる通信料のみご負担ください。</p>
-      </details>
-      <details class="r">
-        <summary>SNSをほとんど使っていなくても大丈夫ですか？</summary>
-        <p>はい、大丈夫です。これから始める方にもスッと入ってくる内容にしています。</p>
-      </details>
-      <details class="r">
-        <summary>メールはいつ届きますか？</summary>
-        <p>1通目は登録してすぐ、2通目からは毎朝7時ごろにお届けします。朝のコーヒータイムなどに気楽に読んでください。</p>
-      </details>
-      <details class="r">
-        <summary>途中でやめられますか？</summary>
-        <p>はい。メールの一番下にあるリンクから、いつでも1タップで停止できます。</p>
-      </details>
-      <details class="r">
-        <summary>何かを無理に売り込まれますか？</summary>
-        <p>無理な売り込みはありません。5日目の最後に、読者様限定の「自己紹介LP制作」のご案内を少しだけ添えていますが、申し込まなくても講座は最後まで気持ちよく読んでいただけます。</p>
-      </details>
+    <img class="qa-head" src="faq-head.jpg" width="960" height="361" loading="lazy" alt="よくある質問。気になる質問をタップして確認できます">
+    <div class="qa">
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-a1" style="--cy:159.5">
+          <img src="faq-q1.jpg" width="960" height="179" loading="lazy" alt="本当に無料ですか？">
+          <span class="qa-sign" aria-hidden="true"></span><span class="qa-bottom" aria-hidden="true"></span>
+        </button>
+        <div class="qa-a" id="qa-a1" role="region">
+          <div class="qa-a-wrap"><div class="qa-a-box"><span class="qa-badge" aria-hidden="true">A</span><p>はい、5日間のメール講座は完全無料です。<small>※メール受信にかかる通信料のみご負担ください。</small></p></div></div>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-a2" style="--cy:166.5">
+          <img src="faq-q2.jpg" width="960" height="221" loading="lazy" alt="SNSをほとんど使っていなくても大丈夫ですか？">
+          <span class="qa-sign" aria-hidden="true"></span>
+        </button>
+        <div class="qa-a" id="qa-a2" role="region">
+          <div class="qa-a-wrap"><div class="qa-a-box"><span class="qa-badge" aria-hidden="true">A</span><p>はい、大丈夫です。これから始める方にもスッと入ってくる内容にしています。</p></div></div>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-a3" style="--cy:165">
+          <img src="faq-q3.jpg" width="960" height="219" loading="lazy" alt="メールはいつ届きますか？">
+          <span class="qa-sign" aria-hidden="true"></span>
+        </button>
+        <div class="qa-a" id="qa-a3" role="region">
+          <div class="qa-a-wrap"><div class="qa-a-box"><span class="qa-badge" aria-hidden="true">A</span><p>1通目は登録してすぐ、2通目からは毎朝7時ごろにお届けします。朝のコーヒータイムなどに気楽に読んでください。</p></div></div>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-a4" style="--cy:165.5">
+          <img src="faq-q4.jpg" width="960" height="219" loading="lazy" alt="途中でやめられますか？">
+          <span class="qa-sign" aria-hidden="true"></span>
+        </button>
+        <div class="qa-a" id="qa-a4" role="region">
+          <div class="qa-a-wrap"><div class="qa-a-box"><span class="qa-badge" aria-hidden="true">A</span><p>はい。メールの一番下にあるリンクから、いつでも1タップで停止できます。</p></div></div>
+        </div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false" aria-controls="qa-a5" style="--cy:168">
+          <img src="faq-q5.jpg" width="960" height="236" loading="lazy" alt="何かを無理に売り込まれますか？">
+          <span class="qa-sign" aria-hidden="true"></span>
+        </button>
+        <div class="qa-a" id="qa-a5" role="region">
+          <div class="qa-a-wrap"><div class="qa-a-box"><span class="qa-badge" aria-hidden="true">A</span><p>無理な売り込みはありません。5日目の最後に、読者様限定の「自己紹介LP制作」のご案内を少しだけ添えていますが、申し込まなくても講座は最後まで気持ちよく読んでいただけます。</p></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -458,6 +574,13 @@
     if (e.isIntersecting) { e.target.classList.add('on'); o.unobserve(e.target); }
   }), { threshold: 0.12 });
   document.querySelectorAll('.r').forEach(e => o.observe(e));
+  /* よくある質問：押すと答えが開く */
+  document.querySelectorAll('.qa-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
 </script>
 </body>
 </html>
