@@ -655,11 +655,12 @@
     <div class="eyebrow center r">Free Registration</div>
     <h2 class="sec-title center r">まずは、5日間だけ。</h2>
     <p class="join-lead r">これからの働き方を考える、小さなきっかけに。<br>無料メール講座をお受け取りください。</p>
-    <form class="form-card r" onsubmit="event.preventDefault();document.getElementById('msg').textContent='ただいま受付の準備中です。まだ登録はされていません。'">
+    <form class="form-card r" onsubmit="send(event)">
       <label for="n">お名前（呼び名でも大丈夫です）</label>
       <input id="n" required autocomplete="name" placeholder="例：えみ">
       <label for="m">メールアドレス</label>
       <input id="m" type="email" required autocomplete="email" placeholder="example@email.com">
+      <input id="w" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <p class="consent">ご登録いただいた方には、講座のあとも、お役立ち情報やご案内のメールをお届けします。配信はいつでも停止できます。</p>
       <button class="btn" type="submit">無料で講座を受け取る</button>
       <p id="msg"></p>
@@ -669,6 +670,26 @@
   <footer>© 梅村恵美 / RAISECOLOR</footer>
 </main>
 
+<script>
+  async function send(e) {
+    e.preventDefault();
+    const f = e.target, b = f.querySelector('button'), m = document.getElementById('msg');
+    b.disabled = true; m.textContent = '送信しています。';
+    try {
+      const r = await fetch('https://script.google.com/macros/s/AKfycbw71iV-MiJz32LIbY8wUOOsOD10fRp8NLaeUf30tcpyfi8VZs7PaeEn4SjLP-4eXAJN9g/exec', {
+        method: 'POST',
+        body: JSON.stringify({ name: document.getElementById('n').value, email: document.getElementById('m').value, website: document.getElementById('w').value })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || '');
+      f.reset();
+      m.textContent = 'ご登録ありがとうございます。1通目をお送りしました。届かないときは、迷惑メールフォルダもご確認ください。';
+    } catch (x) {
+      b.disabled = false;
+      m.textContent = x.message && /[ぁ-んァ-ン一-龠]/.test(x.message) ? x.message : '送信できませんでした。少し時間をおいて、もう一度お試しください。';
+    }
+  }
+</script>
 <script>
   document.documentElement.classList.add('js');
   const o = new IntersectionObserver(es => es.forEach(e => {
