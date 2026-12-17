@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>自己紹介LP お申し込み｜梅村恵美</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+JP:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0}
+[hidden]{display:none!important}
+:root{
+  --bg:#fbf6ea; --paper:#fffdf8; --ink:#14254a; --muted:#525a6e; --line:#e6d9b8;
+  --accent:#8a6a22; --accent-soft:#f6eed9; --sage:#8a6a22; --sage-soft:#f6eed9; --closed:#c9c2b4;
+  --font-display:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-latin:"Noto Serif JP",serif;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.85;letter-spacing:.03em;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-block:96px 64px;display:flex;flex-direction:column;gap:28px}
+header{text-align:center;display:flex;flex-direction:column;gap:6px}
+.brand{font-family:var(--font-latin);font-style:italic;font-size:15px;letter-spacing:.18em;color:var(--accent)}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,6vw,30px);margin:0;letter-spacing:.08em;text-wrap:balance}
+.lead{color:var(--muted);font-size:13.5px;margin:0}
+.demo{font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 14px;align-self:center}
+
+.steps{display:flex;justify-content:center;gap:6px;list-style:none;margin:0;padding:0;font-size:12px;color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li+li::before{content:"";width:18px;height:1px;background:var(--line)}
+.steps li span{font-family:var(--font-latin);font-size:14px}
+.steps li.on{color:var(--ink);font-weight:700}
+.steps li.on span{color:var(--accent)}
+
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px clamp(18px,5vw,32px);display:flex;flex-direction:column;gap:20px}
+h2{font-family:var(--font-display);font-weight:600;font-size:19px;margin:0;letter-spacing:.06em}
+.sub{margin:-12px 0 0;color:var(--muted);font-size:13px}
+
+.menus{display:flex;flex-direction:column;gap:12px}
+.menu{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start;border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer;text-align:left;background:transparent;color:inherit;font:inherit;transition:border-color .2s,background .2s}
+.menu:hover{border-color:var(--accent)}
+.menu[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);margin-top:5px;display:grid;place-items:center}
+.menu[aria-pressed="true"] .radio{border-color:var(--accent)}
+.menu[aria-pressed="true"] .radio::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.menu .name{font-weight:700;font-size:15.5px}
+.menu .price{font-family:var(--font-latin);font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu .price small{font-family:var(--font-body);font-size:11px;color:var(--muted);margin-left:2px}
+.menu .desc{grid-column:2/4;color:var(--muted);font-size:13px;line-height:1.7}
+.tags{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:1px 10px;border-radius:999px;background:var(--sage-soft);color:var(--sage)}
+
+.style-pick{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+
+.cal-head{display:flex;align-items:center;justify-content:space-between}
+.cal-head .ym{font-family:var(--font-display);font-size:17px;letter-spacing:.06em}
+.nav{font:inherit;background:transparent;border:1px solid var(--line);color:inherit;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow{font-size:11.5px;color:var(--muted);padding-bottom:4px}
+.dow.sun{color:#B4675A}.dow.sat{color:#5A7AA8}
+.day{font:inherit;aspect-ratio:1;max-width:100%;border:none;border-radius:50%;background:transparent;color:var(--closed);font-variant-numeric:tabular-nums;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;cursor:default}
+.day.open{color:var(--ink);cursor:pointer}
+.day.open::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--sage);margin-top:3px}
+.day.open:hover{background:var(--sage-soft)}
+.day.sel{background:var(--accent)!important;color:var(--paper)}
+.day.sel::after{background:var(--paper)}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);margin-right:6px;vertical-align:middle}
+
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.time{font:inherit;font-variant-numeric:tabular-nums;padding:10px 0;border:1px solid var(--line);border-radius:4px;background:transparent;color:inherit;cursor:pointer;font-size:15px}
+.time:hover{border-color:var(--accent)}
+.time[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}
+.empty{color:var(--muted);font-size:13.5px;margin:0}
+
+form{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+label,.lbl{font-size:13.5px;font-weight:700}
+.req{font-size:11px;font-weight:500;color:var(--paper);background:var(--accent);border-radius:3px;padding:0 6px;margin-left:8px}
+.opt{font-size:11px;font-weight:500;color:var(--muted);margin-left:8px}
+input[type=text],input[type=tel],input[type=email],textarea{font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2>*{min-width:0}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.err{color:#B4554A;font-size:12.5px;min-height:0}
+.err:empty{display:none}
+.summary dd{white-space:pre-wrap}
+.q-head{font-family:var(--font-latin),serif;font-size:17px;font-weight:600;margin:14px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.q-lead{font-size:13px;color:var(--muted);margin:-4px 0 0}
+.checks{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.checks .check{font-weight:500}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500}
+.check input{margin-top:6px;accent-color:var(--accent)}
+
+.summary{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14.5px}
+.summary dt{color:var(--muted);font-size:13px;padding-top:1px}
+.summary dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.time-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.menu .name{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:560px){.menu{grid-template-columns:auto 1fr}.menu .price{grid-column:2}.menu .desc,.menu .tags{grid-column:2}}
+.notes{font-size:12.5px;color:var(--muted);line-height:1.8;margin:0;padding-left:1.2em}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:15px;letter-spacing:.06em;padding:13px 28px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer;flex:1;min-width:160px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+
+.done{text-align:center;align-items:center}
+.done .seal{font-family:var(--font-latin);font-style:italic;font-size:15px;color:var(--accent);letter-spacing:.16em}
+footer{text-align:center;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){section.card{animation:rise .35s ease both}@keyframes rise{from{transform:translateY(6px)}to{transform:none}}}
+
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.top .logo{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.3}
+.top .logo small{display:block;font-size:10.5px;color:var(--accent);letter-spacing:.2em;font-weight:400}
+.top .back{font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.btn{background:linear-gradient(135deg,#b8964f,#a07f3c);color:#fff;border-radius:2px}
+.btn.ghost{background:transparent}
+.chip,.menu,.time,input[type=text],input[type=tel],input[type=email],textarea{border-radius:2px}
+.top{background:rgba(251,246,234,.94);border:0}
+.btn{background:#14254a;border-color:#14254a;color:#fbf0cf;border-radius:40px}
+.btn.ghost{color:#14254a;border-color:var(--line)}
+.steps{gap:18px;flex-wrap:wrap}.steps li+li::before{display:none}
+.steps li.on{color:#14254a;background:var(--accent-soft);border-radius:30px;padding:0 10px}
+.q-head{border:0;padding:0}
+.menu .price{font-family:var(--font-body);font-size:17px}
+.law{font-size:12.5px;color:var(--muted);text-align:left}
+.law h3{font-size:14px;color:var(--ink);margin:22px 0 8px}
+.law dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px}
+
+/* 恵美さんのデザイン */
+body{background:linear-gradient(180deg,#0b1730,#10244a 900px,#0e1f42)}
+.top{position:static;background:#0b1730;border-bottom:2px solid #b8964f;margin:0 -16px;backdrop-filter:none;padding:22px 0 18px;text-align:center}
+.logo-r{font-family:"Marcellus","Cormorant Garamond",serif;font-size:31px;letter-spacing:.2em;background:linear-gradient(90deg,#b08f55,#f0dcae,#b08f55);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.logo-n{display:flex;justify-content:center;align-items:center;gap:14px;color:#d9bd83;font-size:14px}
+.logo-n i{width:64px;height:1px;background:#8d7649}
+.wrap{padding-block:36px 56px}
+.wrap>header h1{color:#fbf8f0;font-size:27px;letter-spacing:.02em}
+.lead{display:inline-block;align-self:center;border:1px solid #c9a66b;color:#d9bd83;padding:5px 14px;font-size:14px;margin-top:8px}
+.demo{background:transparent;color:#9fb0cf;padding:0;font-size:11.5px}
+.steps{justify-content:space-between;flex-wrap:nowrap;gap:0;border-bottom:1px solid #47536d;color:#a5946f;font-size:11.5px}
+.steps li,.steps li+li{padding:0 0 8px;gap:4px;white-space:nowrap}
+.steps li span{font-size:13px;font-weight:700}
+.steps li.on{background:none;border-radius:0;padding:0 0 6px;color:#e8cf98;border-bottom:3px solid #d9bd83}
+.steps li.on span{color:#e8cf98}
+section.card{background:#faf6ee;border:1.5px solid #c9a66b;border-radius:10px}
+.menu{border:1.5px solid #c9a66b!important;border-radius:8px!important}
+.menu[aria-pressed="true"]{background:transparent}
+.menu[aria-pressed="true"] .radio{border:3px solid #c9a66b;width:22px;height:22px}
+.menu[aria-pressed="true"] .radio::after{background:#14254a;width:11px;height:11px}
+.menu .name,h2{font-family:var(--font-display);color:#14254a}
+.menu .name{font-size:19px}
+.menu .price{grid-column:2;font-family:var(--font-display);font-size:30px;font-weight:600}
+.menu .price s{display:block;font-family:var(--font-body);font-size:13px;color:#6d768a;font-weight:400}
+.menu .price small{font-size:13px;color:#a5864c}
+.menu .desc{grid-column:2;color:#14254a}.tags{grid-column:2}
+.tag{background:transparent;border:1px solid #47536d;color:#14254a;font-size:12.5px}
+.btn{border:2px solid #b8964f;border-radius:8px;background:#0e1d3d;color:#fff;font-family:var(--font-display);font-size:18px}
+.btn:disabled{opacity:.55}.btn.ghost{color:#14254a;background:transparent;font-size:15px}
+.law-link{text-align:center}.law-link a{color:#c9a66b;font-size:14px}
+/* 紹介 */
+#about{display:flex;flex-direction:column;align-items:stretch;text-align:center;color:#fbf8f0;gap:16px;padding-top:12px}
+#about h2{color:#fbf8f0;font-size:23px;line-height:1.6;margin-top:30px}
+#about h2 em{font-style:normal;color:#f0d796}
+.say{align-self:flex-start;background:#faf6ee;color:#14254a;border-radius:22px 22px 22px 4px;padding:10px 18px;font-size:15px;text-align:left;font-weight:700}
+.say:nth-of-type(2){align-self:flex-end;border-radius:22px 22px 4px 22px;background:#fbe9b8}
+.works{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px}
+.works figure{flex:0 0 78%;scroll-snap-align:center;background:#fff;border-radius:14px;overflow:hidden;color:#14254a;font-size:13px;font-weight:700}
+.works img{width:100%;height:240px;object-fit:cover;object-position:top;display:block}
+.works figcaption{padding:8px}
+.works figure:first-child img{object-fit:contain;background:#eee}
+.go{background:#faf6ee;color:#14254a;border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;width:92%}
+.go:nth-of-type(odd){align-self:flex-start;transform:rotate(-1.2deg)}.go:nth-of-type(even){align-self:flex-end;transform:rotate(1.2deg)}
+.go .ic{font-size:40px;line-height:1.3}
+.go b{font-family:var(--font-display);font-size:21px}
+.go p{font-size:14px;line-height:1.7}
+.go.y{background:#fbe9b8}
+.get{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.get span{border:1px solid #c9a66b;border-radius:30px;padding:6px 15px;font-size:14px}
+.note{font-size:11.5px;color:#9fb0cf}
+.up{align-self:center;width:100%;margin-top:14px;background:#e9cf8f!important;color:#14254a!important;border:0!important;flex:none}
+.pop{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s}.pop.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.pop{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="logo-r">RAISECOLOR</div><div class="logo-n"><i></i>Emi Umemura<i></i></div></header>
+
+<div class="wrap">
+  <header>
+        <h1>自己紹介LP お申し込み</h1>
+    <p class="lead">メール読者様限定 / メールが届いてから1ヶ月</p>
+    <span class="demo" id="demoBadge">試作版：空き状況は見本です。送信しても申し込みは届きません</span>
+  </header>
+
+  <ol class="steps" aria-label="お申し込みの流れ">
+    <li data-s="1" class="on"><span>01</span>内容</li><li data-s="2"><span>02</span>打ち合わせ日時</li><li data-s="3"><span>03</span>お客様情報</li><li data-s="4"><span>04</span>確認</li>
+  </ol>
+
+  <!-- STEP 1 -->
+  <section class="card" id="s1">
+    <h2>内容を選ぶ</h2>
+    <div class="menus" id="menus"></div>
+    <div class="field" id="stylePickWrap" hidden>
+      <span class="lbl">受け方</span>
+      <div class="style-pick" id="stylePick">
+        <button type="button" class="chip" data-v="オンライン" aria-pressed="true">オンライン</button>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" id="to2" disabled>日時を選ぶ　→</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card" id="s2" hidden>
+    <h2>打ち合わせの日時を選ぶ</h2>
+    <p class="sub" id="s2sub"></p>
+    <div class="cal-head">
+      <button class="nav" id="prevM" aria-label="前の月">‹</button>
+      <div class="ym" id="ym"></div>
+      <button class="nav" id="nextM" aria-label="次の月">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i></i>打ち合わせできる日</span></div>
+    <div class="field">
+      <span class="lbl" id="timeLbl">日付を選ぶと、空いている時間が表示されます</span>
+      <div class="times" id="times"></div>
+      <p class="time-note">＊日時は別途相談できます</p>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" data-back="1">戻る</button>
+      <button class="btn" id="to3" disabled>お客様情報の入力へ</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" id="s3" hidden>
+    <h2>お客様情報</h2>
+    <form id="form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input type="text" id="f-name" autocomplete="name" placeholder="山田 花子"><span class="err" data-for="f-name"></span></div>
+        <div class="field"><label for="f-kana">ふりがな<span class="req">必須</span></label><input type="text" id="f-kana" placeholder="やまだ はなこ"><span class="err" data-for="f-kana"></span></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-tel">電話番号<span class="req">必須</span></label><input type="tel" id="f-tel" autocomplete="tel" inputmode="tel" placeholder="090-1234-5678"><span class="err" data-for="f-tel"></span></div>
+        <div class="field"><label for="f-mail">メールアドレス<span class="req">必須</span></label><input type="email" id="f-mail" autocomplete="email" placeholder="hanako@example.com"><span class="err" data-for="f-mail"></span></div>
+      </div>
+      <h3 class="q-head">事前アンケート</h3>
+      <p class="q-lead">打ち合わせに活かすために、わかる範囲でお答えください。</p>
+      <div class="field"><label for="f-job">お仕事・提供しているサービス<span class="req">必須</span></label><textarea id="f-job" placeholder="これから始めたいことでも大丈夫です"></textarea><span class="err" data-for="f-job"></span></div>
+      <div class="field"><label for="f-goal">このページを、どんな方に見てほしいですか<span class="req">必須</span></label><textarea id="f-goal" placeholder="自由にお書きください"></textarea><span class="err" data-for="f-goal"></span></div>
+      <div class="field"><label for="f-sns">SNSやホームページのURL</label><textarea id="f-sns" placeholder="X、Instagram、noteなど"></textarea></div>
+      <div class="field"><label for="f-msg">伝えておきたいこと</label><textarea id="f-msg" placeholder="好きな雰囲気、気になっていることなど"></textarea></div>
+      <h3 class="q-head">お申し込みにあたって</h3>
+      <ul class="notes">
+        <li>お支払いは銀行振込です。お申し込みから7日以内にお願いします。</li>
+        <li>修正は3回まで承ります。</li>
+        <li>制作を始めたあとのキャンセルは、返金できません。</li>
+      </ul>
+      <label class="check"><input type="checkbox" id="f-agree"> 上記の内容と<a href="tokushoho.html" target="_blank" rel="noopener" style="color:var(--accent)">特定商取引法に基づく表記</a>を確認し、同意します。</label>
+      <span class="err" data-for="f-agree"></span>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-back="2">戻る</button>
+        <button type="submit" class="btn">確認画面へ</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card" id="s4" hidden>
+    <h2>お申し込み内容の確認</h2>
+    <dl class="summary" id="summary"></dl>
+    <ul class="notes">
+      <li>確認のメールを、ご入力のアドレスにお送りします。</li>
+      <li>お振込み先は、メールでご案内します。</li>
+    </ul>
+    <span class="err" id="sendErr"></span>
+    <div class="actions">
+      <button class="btn ghost" data-back="3">修正する</button>
+      <button class="btn" id="send">この内容で申し込む</button>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section class="card done" id="s5" hidden>
+        <h2>お申し込みを受け付けました</h2>
+    <p class="empty" id="doneMsg"></p>
+    <p class="empty">ご入力のメールアドレスに確認のメールをお送りしました。<br>打ち合わせでお話しできるのを楽しみにしています。</p>
+    <div class="actions" style="width:100%;max-width:280px"><button class="btn ghost" id="again">はじめに戻る</button></div>
+  </section>
+
+  <div id="about">
+    <h2 class="pop">こんな気持ち、<br>ありませんか？</h2>
+    <p class="say pop">自分の強みって、<br>どう言えばいいの？</p>
+    <p class="say pop">SNSはやってるけど、<br>申し込みのページがない…</p>
+    <p class="say pop">毎月の維持費がこわい…</p>
+    <h2 class="pop">こんな<em>ページ</em>を作ります</h2>
+    <div class="works pop">
+      <figure><img src="work_aya.jpg" alt="女性向け講座のページ"><figcaption>合同会社びりーぶ様　講座のページ</figcaption></figure>
+      <figure><img src="work_nori.jpg" alt="脳幹セラピーのページ"><figcaption>Shine Seeds Lab様　セラピーのページ</figcaption></figure>
+    </div>
+    <h2 class="pop">作る流れは、<br><em>おしゃべり</em>から</h2>
+    <div class="go pop"><span class="ic">☕</span><b>まずは、聞かせてください</b><p>サービスのこと、想いのこと。<br>お話から、ページの構成をご提案します。</p></div>
+    <div class="go y pop"><span class="ic">✍️</span><b>言葉もデザインも、おまかせ</b><p>伝わる文章を作って、<br>スマホで見やすいデザインに仕上げます。</p></div>
+    <div class="go pop"><span class="ic">🎉</span><b>一緒に仕上げて、公開</b><p>最初の画面を見てから全体へ。<br>直しは3回まで。公開もお任せです。</p></div>
+    <h2 class="pop">これが<em>ぜんぶ</em>入っています</h2>
+    <div class="get pop"><span>ヒアリング</span><span>構成のご提案</span><span>文章作成</span><span>オリジナルデザイン</span><span>スマホ対応</span><span>12セクションまで</span><span>修正3回</span><span>公開作業</span><span>維持費実質0円※</span></div>
+    <p class="note">※無料のサーバーと提供ドメインを使う場合です。独自ドメインは別途費用がかかります。</p>
+    <h2 class="pop">営業歴<em>22年</em>の言葉の力で、<br>申し込みにつながる1ページを</h2>
+    <button type="button" class="btn up pop" onclick="window.scrollTo({top:0,behavior:'smooth'})">この内容で申し込みに進む</button>
+  </div>
+
+  <p class="law-link"><a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p>
+</div>
+
+<script>
+/* ========= 設定 ========= */
+// Google Apps Script を公開したら、そのURLをここに貼ると本番の空き状況・申し込み登録に切り替わります
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzqKBzfIyAjG-tBiD_QO4AmW6EXZ-0KtsRHFTn9oBGV76J_FX3DrgDQJa8rfwQ24J9Wzg/exec";
+const MENUS = [
+  {id:"lp", name:"自己紹介LP制作", minutes:30, price:15000, styles:["オンライン"],
+   desc:"お話を伺い、売れやすい流れの型を組み立ててから作ります。12セクションまでの1ページです。", tags:["打ち合わせ30分","オンライン"]}
+];
+const MAX_DAYS = 45;
+
+/* ========= 状態 ========= */
+const st = {age:null, menu:null, style:"オンライン", date:null, time:null, visit:"はじめて", month:null, slots:{}};
+const $ = s => document.querySelector(s);
+const yen = n => n.toLocaleString("ja-JP");
+const pad = n => String(n).padStart(2,"0");
+const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const DOW = ["日","月","火","水","木","金","土"];
+const fmtDate = k => {const [y,m,d]=k.split("-").map(Number);const dt=new Date(y,m-1,d);return `${m}月${d}日(${DOW[dt.getDay()]})`;};
+const isDemo = !GAS_URL;
+if(!isDemo) $("#demoBadge").hidden = true;
+
+/* ========= ステップ表示 ========= */
+function go(n){
+  for(let i=1;i<=5;i++) $("#s"+i).hidden = i!==n;
+  $("#about").hidden = n!==1;
+  document.querySelectorAll(".steps li").forEach(li=>li.classList.toggle("on", +li.dataset.s===Math.min(n,4)));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.back)));
+
+/* ========= STEP1 メニュー ========= */
+function renderMenus(){
+  $("#menus").innerHTML = MENUS.map(m=>`
+    <button type="button" class="menu" data-id="${m.id}" aria-pressed="${st.menu?.id===m.id}">
+      <span class="radio"></span><span class="name">${m.name}</span>
+      <span class="price"><s>モニター価格 20,000円</s>${yen(m.price)}<small>円(税込)</small></span>
+      <span class="desc">${m.desc}</span>
+      <span class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</span>
+    </button>`).join("");
+  document.querySelectorAll(".menu").forEach(b=>b.addEventListener("click",()=>{
+    st.menu = MENUS.find(m=>m.id===b.dataset.id);
+    if(!st.menu.styles.includes(st.style)) st.style = st.menu.styles[0];
+    st.date=null; st.time=null; st.slots={};
+    renderMenus(); renderStyle(); $("#to2").disabled=false;
+  }));
+  $("#to2").disabled=!st.menu;
+}
+function renderStyle(){
+  const many = st.menu && st.menu.styles.length>1;
+  $("#stylePickWrap").hidden = !many;
+  document.querySelectorAll("#stylePick .chip").forEach(c=>c.setAttribute("aria-pressed", c.dataset.v===st.style));
+}
+function chipGroup(sel, cb){
+  document.querySelectorAll(sel+" .chip").forEach(c=>c.addEventListener("click",()=>{
+    document.querySelectorAll(sel+" .chip").forEach(x=>x.setAttribute("aria-pressed", x===c)); cb(c.dataset.v);
+  }));
+}
+chipGroup("#stylePick", v=>st.style=v);
+$("#to2").addEventListener("click", async ()=>{
+  $("#s2sub").textContent = `${st.menu.name}(${st.menu.minutes}分・${st.style})`;
+  const t=new Date(); st.month = new Date(t.getFullYear(), t.getMonth(), 1);
+  go(2); await loadSlots(); renderCal(); renderTimes();
+});
+
+/* ========= 空き状況 ========= */
+// 見本データ:不定休・埋まっている枠をそれっぽく作る(日付から決まるので毎回同じ)
+function demoSlots(){
+  const out={}; const base=new Date(); base.setHours(0,0,0,0);
+  const starts=["9:00","10:30","12:00","14:00","15:30","17:00"];
+  for(let i=1;i<=MAX_DAYS;i++){
+    const d=new Date(base); d.setDate(d.getDate()+i);
+    const h=(d.getDate()*7+d.getMonth()*13)%11;
+    if(h===0||h===5||d.getDay()===0&&h%2) continue;               // 不定休
+    const free=starts.filter((s,j)=>((d.getDate()+j*3+h)%4)!==0);   // 一部埋まり
+    if(free.length) out[key(d)]=free;
+  }
+  return out;
+}
+async function loadSlots(){
+  if(isDemo){ st.slots = demoSlots(); return; }
+  $("#timeLbl").textContent="空き状況を読み込んでいます…";
+  try{
+    const r = await fetch(`${GAS_URL}?action=slots&menu=${st.menu.id}`);
+    const j = await r.json(); st.slots = j.days || {};
+    $("#timeLbl").textContent="日付を選ぶと、空いている時間が表示されます";
+  }catch(e){
+    st.slots={}; $("#timeLbl").textContent="空き状況を読み込めませんでした。少し時間をおいて開き直すか、メールでご連絡ください。";
+  }
+}
+
+/* ========= STEP2 カレンダー ========= */
+function renderCal(){
+  const m=st.month, y=m.getFullYear(), mo=m.getMonth();
+  $("#ym").textContent = `${y}年 ${mo+1}月`;
+  const first=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate();
+  let html = DOW.map((d,i)=>`<div class="dow ${i===0?"sun":i===6?"sat":""}">${d}</div>`).join("");
+  for(let i=0;i<first;i++) html+="<div></div>";
+  for(let d=1; d<=days; d++){
+    const k=key(new Date(y,mo,d)); const open=!!st.slots[k];
+    html+=`<button type="button" class="day ${open?"open":""} ${st.date===k?"sel":""}" ${open?"":"disabled"} data-k="${k}" aria-label="${fmtDate(k)}${open?"":" 受付なし"}">${d}</button>`;
+  }
+  $("#grid").innerHTML=html;
+  document.querySelectorAll(".day.open").forEach(b=>b.addEventListener("click",()=>{
+    st.date=b.dataset.k; st.time=null; $("#to3").disabled=true; renderCal(); renderTimes();
+  }));
+  const t=new Date(); const minM=new Date(t.getFullYear(),t.getMonth(),1);
+  const lim=new Date(); lim.setDate(lim.getDate()+MAX_DAYS); const maxM=new Date(lim.getFullYear(),lim.getMonth(),1);
+  $("#prevM").disabled = m<=minM; $("#nextM").disabled = m>=maxM;
+}
+$("#prevM").addEventListener("click",()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()-1,1);renderCal();});
+$("#nextM").addEventListener("click",()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()+1,1);renderCal();});
+function renderTimes(){
+  const box=$("#times");
+  if(!st.date){ box.innerHTML=""; return; }
+  $("#timeLbl").textContent = `${fmtDate(st.date)} の空いている時間`;
+  box.innerHTML = st.slots[st.date].map(t=>`<button type="button" class="time" data-t="${t}" aria-pressed="${st.time===t}">${t}</button>`).join("");
+  box.querySelectorAll(".time").forEach(b=>b.addEventListener("click",()=>{
+    st.time=b.dataset.t; renderTimes(); $("#to3").disabled=false;
+  }));
+}
+$("#to3").addEventListener("click",()=>go(3));
+
+/* ========= STEP3 入力 ========= */
+const val = id => $("#"+id).value.trim();
+$("#form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const errs={};
+  if(!val("f-name")) errs["f-name"]="お名前を入力してください";
+  if(!val("f-kana")) errs["f-kana"]="ふりがなを入力してください";
+  if(!/^[0-9０-９\-－ ]{10,14}$/.test(val("f-tel"))) errs["f-tel"]="電話番号を数字で入力してください(例:090-1234-5678)";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("f-mail"))) errs["f-mail"]="メールアドレスの形をご確認ください";
+  if(!val("f-job")) errs["f-job"]="ご記入をお願いします";
+  if(!val("f-goal")) errs["f-goal"]="ご記入をお願いします";
+  if(!$("#f-agree").checked) errs["f-agree"]="内容をご確認のうえ、チェックを入れてください";
+  document.querySelectorAll(".err[data-for]").forEach(s=>s.textContent=errs[s.dataset.for]||"");
+  if(Object.keys(errs).length){ const f=$("#"+Object.keys(errs)[0]); f.scrollIntoView({behavior:"smooth",block:"center"}); if(f.focus) f.focus({preventScroll:true}); return; }
+  const rows=[
+    ["内容", st.menu.name],
+    ["打ち合わせ", `${fmtDate(st.date)} ${st.time}〜`],
+    ["料金", `${yen(st.menu.price)}円(税込)`],
+    ["お名前", `${val("f-name")}(${val("f-kana")})`],
+    ["電話番号", val("f-tel")],
+    ["メール", val("f-mail")],
+    ["お仕事", val("f-job")],
+    ["見てほしい方", val("f-goal")],
+    ["URL", val("f-sns")||"なし"],
+    ["伝えたいこと", val("f-msg")||"なし"]
+  ];
+  $("#summary").innerHTML = rows.map(([a,b])=>`<dt>${a}</dt><dd></dd>`).join("");
+  $("#summary").querySelectorAll("dd").forEach((dd,i)=>dd.textContent=rows[i][1]);
+  $("#sendErr").textContent=""; go(4);
+});
+
+/* ========= STEP4 送信 ========= */
+$("#send").addEventListener("click", async ()=>{
+  const btn=$("#send"); btn.disabled=true; btn.textContent="送信しています…";
+  const payload={menu:st.menu.id, style:st.style, date:st.date, time:st.time,
+    name:val("f-name"), kana:val("f-kana"), tel:val("f-tel"), email:val("f-mail"),
+    job:val("f-job"), goal:val("f-goal"), sns:val("f-sns"), message:val("f-msg")};
+  try{
+    if(!isDemo){
+      const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+      const j=await r.json();
+      if(!j.ok) throw new Error(j.error||"送信できませんでした");
+    }else{ await new Promise(r=>setTimeout(r,700)); }
+    $("#doneMsg").textContent = `${fmtDate(st.date)} ${st.time}〜　${st.menu.name}`;
+    go(5);
+  }catch(err){
+    $("#sendErr").textContent = (err.message==="taken")
+      ? "申し訳ありません。この時間は先に予定が入りました。戻って別の時間をお選びください。"
+      : "送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。";
+  }finally{ btn.disabled=false; btn.textContent="この内容で申し込む"; }
+});
+$("#again").addEventListener("click",()=>{
+  st.menu=null; st.date=null; st.time=null; $("#form").reset(); st.menu=MENUS[0]; renderMenus(); renderStyle(); go(1);
+});
+
+renderMenus();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".pop").forEach(e=>io.observe(e));
+st.menu=MENUS[0]; renderMenus();
+</script>
+
+</body>
+</html>
