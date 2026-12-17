@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+JP:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+html,body{overflow-x:hidden}
+#about[hidden]{display:none}
 *{margin:0;padding:0}
 [hidden]{display:none!important}
 :root{
@@ -169,28 +171,41 @@ section.card{background:#faf6ee;border:1.5px solid #c9a66b;border-radius:10px}
 .btn:disabled{opacity:.55}.btn.ghost{color:#14254a;background:transparent;font-size:15px}
 .law-link{text-align:center}.law-link a{color:#c9a66b;font-size:14px}
 /* 紹介 */
-#about{display:flex;flex-direction:column;align-items:stretch;text-align:center;color:#fbf8f0;gap:16px;padding-top:12px}
-#about h2{color:#fbf8f0;font-size:23px;line-height:1.6;margin-top:30px}
-#about h2 em{font-style:normal;color:#f0d796}
-.say{align-self:flex-start;background:#faf6ee;color:#14254a;border-radius:22px 22px 22px 4px;padding:10px 18px;font-size:15px;text-align:left;font-weight:700}
-.say:nth-of-type(2){align-self:flex-end;border-radius:22px 22px 4px 22px;background:#fbe9b8}
-.works{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px}
-.works figure{flex:0 0 78%;scroll-snap-align:center;background:#fff;border-radius:14px;overflow:hidden;color:#14254a;font-size:13px;font-weight:700}
-.works img{width:100%;height:240px;object-fit:cover;object-position:top;display:block}
-.works figcaption{padding:8px}
-.works a{display:block;color:inherit;text-decoration:none}
-.works figcaption span{display:block;width:fit-content;margin:8px auto 2px;padding:6px 18px;border-radius:99px;background:#14254a;color:#fff;font-size:13px}
-.works img{object-fit:contain;background:#eee}
-.go{background:#faf6ee;color:#14254a;border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;width:92%}
-.go:nth-of-type(odd){align-self:flex-start;transform:rotate(-1.2deg)}.go:nth-of-type(even){align-self:flex-end;transform:rotate(1.2deg)}
-.go .ic{font-size:40px;line-height:1.3}
-.go b{font-family:var(--font-display);font-size:21px}
-.go p{font-size:14px;line-height:1.7}
-.go.y{background:#fbe9b8}
-.get{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-.get span{border:1px solid #c9a66b;border-radius:30px;padding:6px 15px;font-size:14px}
-.note{font-size:11.5px;color:#9fb0cf}
-.up{align-self:center;width:100%;margin-top:14px;background:#e9cf8f!important;color:#14254a!important;border:0!important;flex:none}
+#about{margin:0 calc(50% - 50vw);color:#fbf8f0;text-align:center;border-top:4px solid #b8964f}
+#about section{padding:48px 20px}
+#about .in{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#about .b1{background:linear-gradient(135deg,#0d1b36,#1b2f50)}
+#about .b2{background:#0b162f}
+#about .last{border-top:3px solid #b8964f}
+#about h2{color:#fbf8f0;font-size:clamp(20px,5.6vw,27px);line-height:1.6;margin:0}
+#about h2 em{font-style:normal;color:#d9b357}
+#about h3{margin:0;font-family:var(--font-display);color:#0e1d3d;line-height:1.5}
+#about p{margin:0}
+#about svg{width:1.4em;height:1.4em;flex:none;color:#c9a04e}
+#about .sub{margin:-8px 0 8px;color:#c3cbdd;font-size:15px}
+.orn{display:flex;justify-content:center;align-items:center;gap:8px;color:#c9a04e;margin:-8px 0 6px}.orn i{width:100px;height:1px;background:#8d7649}
+#about .nm span{word-break:keep-all;overflow-wrap:anywhere}
+#about h2>span{display:inline-block}
+#about .nm{display:flex;align-items:center;gap:14px;background:#fff;color:#0e1d3d;border:3px double #c9a04e;border-radius:10px;padding:22px 20px;font-weight:700;font-size:15px;text-align:left;max-width:88%}
+.nm.l{align-self:flex-start}.nm.r{align-self:flex-end}
+.nm svg{font-size:22px}
+.wk{display:flex;background:#faf6ee;border:2px solid #c9a04e;border-radius:12px;overflow:hidden;text-decoration:none;color:#0e1d3d;text-align:left;margin-bottom:10px;box-shadow:0 0 0 6px #0b162f,0 0 0 7px #7d6a43}
+.wk img{width:52%;object-fit:cover;display:block;align-self:stretch;min-width:0}
+.wk>div{flex:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.wk.b{flex-direction:row-reverse}
+.wk h3{font-size:20px}.wk p{font-size:13.5px;line-height:1.8}
+.wk ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.wk li{background:#b89552;color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+.wk .see{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){.wk,.wk.b{flex-direction:column}.wk img{width:100%;height:auto;aspect-ratio:940/620}}
+.st{display:flex;align-items:center;gap:18px;background:#faf6ee;color:#0e1d3d;border:2px solid #c9a04e;border-left:10px solid #c9a04e;border-radius:10px;padding:18px;text-align:left}
+.st .no{flex:none;text-align:center;color:#b08a3e;font-family:var(--font-display);font-size:14px;border-right:1px solid #d8c38f;padding-right:16px;line-height:1.3}
+.st .no b{display:block;font-size:34px;font-weight:600}
+.st h3{font-size:18px}.st p{font-size:13.5px;line-height:1.8}
+.get{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.get span{display:flex;align-items:center;gap:6px;border:1px solid #c9a04e;border-radius:30px;padding:7px 15px;font-size:14px}
+#about .note{font-size:11.5px;color:#9fb0cf}
+.up{align-self:center;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border:0;border-radius:99px;padding:17px 34px;color:#0e1d3d;background:linear-gradient(100deg,#c9a04e,#f0d98f,#c9a04e)}
 .pop{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s}.pop.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.pop{opacity:1;translate:none}}
 </style>
@@ -302,24 +317,32 @@ section.card{background:#faf6ee;border:1.5px solid #c9a66b;border-radius:10px}
   </section>
 
   <div id="about">
-    <h2 class="pop">こんな気持ち、<br>ありませんか？</h2>
-    <p class="say pop">自分の強みって、<br>どう言えばいいの？</p>
-    <p class="say pop">SNSはやってるけど、<br>申し込みのページがない…</p>
-    <p class="say pop">毎月の維持費がこわい…</p>
-    <h2 class="pop">こんな<em>ページ</em>を作ります</h2>
-    <div class="works pop">
-      <figure><a href="https://believe2018-sotsugyo.pages.dev/" target="_blank" rel="noopener"><img src="work_aya.jpg" alt="女性向け講座のページ"><figcaption>合同会社びりーぶ様　講座のページ<span>ページを見る</span></figcaption></a></figure>
-      <figure><a href="https://shine-seeds-lab.pages.dev/" target="_blank" rel="noopener"><img src="work_nori.jpg" alt="脳幹セラピーのページ"><figcaption>Shine Seeds Lab様　セラピーのページ<span>ページを見る</span></figcaption></a></figure>
-    </div>
-    <h2 class="pop">作る流れは、<br><em>おしゃべり</em>から</h2>
-    <div class="go pop"><span class="ic">☕</span><b>まずは、聞かせてください</b><p>サービスのこと、想いのこと。<br>お話から、ページの構成をご提案します。</p></div>
-    <div class="go y pop"><span class="ic">✍️</span><b>言葉もデザインも、おまかせ</b><p>伝わる文章を作って、<br>スマホで見やすいデザインに仕上げます。</p></div>
-    <div class="go pop"><span class="ic">🎉</span><b>一緒に仕上げて、公開</b><p>最初の画面を見てから全体へ。<br>直しは3回まで。公開もお任せです。</p></div>
-    <h2 class="pop">これが<em>ぜんぶ</em>入っています</h2>
-    <div class="get pop"><span>ヒアリング</span><span>構成のご提案</span><span>文章作成</span><span>オリジナルデザイン</span><span>スマホ対応</span><span>12セクションまで</span><span>修正3回</span><span>公開作業</span><span>維持費実質0円※</span></div>
-    <p class="note">※無料のサーバーと提供ドメインを使う場合です。独自ドメインは別途費用がかかります。</p>
-    <h2 class="pop">営業歴<em>22年</em>の言葉の力で、<br>申し込みにつながる1ページを</h2>
-    <button type="button" class="btn up pop" onclick="window.scrollTo({top:0,behavior:'smooth'})">この内容で申し込みに進む</button>
+    <section class="b1"><div class="in">
+      <h2 class="pop">こんなお悩み、ありませんか？</h2><div class="orn pop"><i></i>✦<i></i></div>
+      <p class="nm l pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.1V12a9 9 0 1 1-5.3-8.2"/><path d="M21 4.5 12 13.5l-3-3"/></svg><span>「自分の強みって、<wbr>どう伝えればいいの？」</span></p>
+      <p class="nm r pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.3c2.4.6 4 2.6 4 5.7h-3"/></svg><span>「SNSは発信しているけれど、<wbr>申し込みページがない…」</span></p>
+      <p class="nm l pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 7.5 3h9L15 7M9 7h6c3 2.3 5 5.6 5 9 0 3.6-3 5-8 5s-8-1.4-8-5c0-3.4 2-6.7 5-9z"/><path d="M14.2 11.8c-.5-.7-1.3-1-2.2-1-1.3 0-2.2.7-2.2 1.7 0 2.4 4.6 1.2 4.6 3.6 0 1-1 1.800-2.4 1.8-1 0-1.9-.4-2.4-1.1M12 9.6v9.6"/></svg><span>「毎月の維持費や<wbr>管理の手間が心配…」</span></p>
+    </div></section>
+    <section class="b2"><div class="in">
+      <h2 class="pop">制作実績</h2><p class="sub pop">想いが伝わる、お客様の1ページ</p>
+      <a class="wk a pop" href="https://shine-seeds-lab.pages.dev/" target="_blank" rel="noopener"><img src="work_nori.jpg" alt="Shine Seeds Lab様のページ"><div><h3>Shine Seeds Lab様<br>セラピー紹介LP</h3><p>セラピーへの想いと内容が伝わり、ご予約までつながる1ページです。</p><ul><li>HP・LPデザイン</li><li>スマホ対応</li></ul><span class="see">ページを見る</span></div></a>
+      <a class="wk b pop" href="https://believe2018-sotsugyo.pages.dev/" target="_blank" rel="noopener"><img src="work_aya.jpg" alt="合同会社びりーぶ様のページ"><div><h3>合同会社びりーぶ様<br>講座紹介LP</h3><p>講座の魅力が伝わる、スマホで見やすいデザインに仕上げました。</p><ul><li>講座LP</li><li>スマホ対応</li></ul><span class="see">ページを見る</span></div></a>
+    </div></section>
+    <section class="b1"><div class="in">
+      <h2 class="pop"><span>想いを形にする、</span><span>完成までの3ステップ</span></h2><p class="sub pop">「丁寧な対話」から、成果につながるページへ</p>
+      <div class="st pop"><div class="no">STEP<b>1</b></div><div><h3>丁寧なヒアリング</h3><p>あなたの想いやサービスの強みを丁寧にお伺いし、構成案をご提案します。</p></div></div>
+      <div class="st pop"><div class="no">STEP<b>2</b></div><div><h3>言葉とデザインの構築</h3><p>伝わる文章と言葉を組み立て、スマートフォンで見やすい洗練されたデザインに仕上げます。</p></div></div>
+      <div class="st pop"><div class="no">STEP<b>3</b></div><div><h3>確認・修正と公開</h3><p>最初の画面から全体をご確認いただき、修正を重ねて公開まで安心サポート。</p></div></div>
+    </div></section>
+    <section class="b2"><div class="in">
+      <h2 class="pop">これがすべて入っています</h2><p class="sub pop">制作から公開まで、安心のパッケージ</p>
+      <div class="get pop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>ヒアリング</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>構成のご提案</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg>文章作成</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13 7-9-9 7M12 11l2 2c-1 5-5 7-10 7 2-2 1-5 3-7s3-2 5-2z"/></svg>オリジナルデザイン</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>スマホ対応</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>最大12セクション</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-4v4h4M4 13a8 8 0 0 0 14 5l2-2m0 4v-4h-4"/></svg>修正対応(3回)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M4 15v5h16v-5"/></svg>公開作業代行</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 8 3 4 3-4M12 12v5M9.500 13h5"/></svg>維持費実質0円※</span></div>
+      <p class="note pop">※無料のサーバーと提供ドメインを使う場合です。独自ドメインは別途費用がかかります。</p>
+    </div></section>
+    <section class="b1 last"><div class="in">
+      <h2 class="pop">営業歴22年の言葉の力で、<br><em>申し込みにつながる1ページ</em>を。</h2>
+      <button type="button" class="up pop" onclick="window.scrollTo({top:0,behavior:'smooth'})">この内容で申し込みに進む　→</button>
+    </div></section>
   </div>
 
   <p class="law-link"><a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p>
