@@ -180,58 +180,10 @@
      5日間の中身（タイムライン＆カード）
   ========================================= */
   .days {
-    background: var(--forest);
-    color: #fff;
-    padding: 88px 26px;
+    background: #0e3926;
+    padding: 0;
   }
-  .days .sec-title { color: #fff; margin-bottom: 44px; }
-  .days-stack {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding-left: 20px;
-    border-left: 1px solid rgba(232, 207, 160, 0.3);
-  }
-  .day-item {
-    position: relative;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(232, 207, 160, 0.22);
-    padding: 24px 22px;
-  }
-  .day-item::before {
-    content: "";
-    position: absolute;
-    left: -25px;
-    top: 30px;
-    width: 9px;
-    height: 9px;
-    background: var(--gold-light);
-    border: 2px solid var(--forest);
-    border-radius: 50%;
-  }
-  .day-label {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--gold-light);
-    margin-bottom: 10px;
-    display: block;
-  }
-  .day-item h3 {
-    font-size: 18px;
-    line-height: 1.65;
-    color: #fff;
-    margin-bottom: 12px;
-  }
-  .day-item p {
-    font-family: var(--sans);
-    font-size: 13.5px;
-    line-height: 1.85;
-    color: rgba(255, 255, 255, 0.78);
-    margin: 0;
-  }
+  .days img { display: block; width: 100%; height: auto; }
 
   /* =========================================
      5日間を終えるころには（ナンバーグリッド）
@@ -419,35 +371,7 @@
 
   <!-- 5日間、毎日届く中身 -->
   <section class="days">
-    <div class="eyebrow center r">Curriculum</div>
-    <h2 class="sec-title center r">5日間、毎日届く中身</h2>
-    <div class="days-stack">
-      <article class="day-item r">
-        <span class="day-label">DAY 1</span>
-        <h3>なぜ私たちは「SNS」が続かないのか？<span class="nb">原因は〇〇でした</span></h3>
-        <p>毎日投稿しようとして、手が止まる。それはあなたの意志が弱いからではなく、脳のある仕組みが関係しています。まずはその正体を一緒にひも解きます。</p>
-      </article>
-      <article class="day-item r">
-        <span class="day-label">DAY 2</span>
-        <h3>継続力は「気合い」ではなく、<span class="nb">〇〇で上げる</span></h3>
-        <p>がんばる量を増やす必要はありません。気合いや根性に頼らず、歯磨きのように自然と続けられる形をつくります。</p>
-      </article>
-      <article class="day-item r">
-        <span class="day-label">DAY 3</span>
-        <h3>これからのAI時代、逆に「50代・60代」が<span class="nb">強くなる〇〇な理由</span></h3>
-        <p>「AIについていけない…」と焦らなくて大丈夫。あなたがこれまで積み重ねてきた人生経験が、これからの時代いちばんの価値になります。</p>
-      </article>
-      <article class="day-item r">
-        <span class="day-label">DAY 4</span>
-        <h3>「私なんかが…」を手放す。お金をいただくのが<span class="nb">怖くなくなる〇〇の考え方</span></h3>
-        <p>値段をつける前に、ぜひ知っておいてほしいことがあります。売り込みが苦手な人ほど、自然と選ばれる理由をお話しします。</p>
-      </article>
-      <article class="day-item r">
-        <span class="day-label">DAY 5</span>
-        <h3>第2の人生を謳歌するために、<span class="nb">今日からやめる〇〇のこと</span></h3>
-        <p>あれもこれも抱え込まない。これからの大切な時間を「本当にやりたいこと」に使うための、最後の一通です。</p>
-      </article>
-    </div>
+    <img src="days.jpg" width="960" height="1707" loading="lazy" alt="5日間、毎日届く中身。毎朝お届けする、5日間の特別カリキュラム。DAY 1 なぜ私たちは「SNS」が続かないのか？原因は〇〇でした。毎日投稿しようとして、手が止まる。それはあなたの意志が弱いからではなく、脳のある仕組みが関係しています。まずはその正体を一緒にひも解きます。DAY 2 継続力は「気合い」ではなく、〇〇で上げる。がんばる量を増やす必要はありません。気合いや根性に頼らず、歯磨きのように自然と続けられる形をつくります。DAY 3 これからのAI時代、逆に「50代・60代」が強くなる〇〇な理由。「AIについていけない…」と焦らなくて大丈夫。あなたがこれまで積み重ねてきた人生経験が、これからの時代いちばんの価値になります。DAY 4 「私なんかが…」を手放す。お金をいただくのが怖くなくなる〇〇の考え方。値段をつける前に、ぜひ知っておいてほしいことがあります。売り込みが苦手な人ほど、自然と選ばれる理由をお話しします。DAY 5 第2の人生を謳歌するために、今日からやめる〇〇のこと。あれこれ抱え込まない。これからの大切な時間を「本当にやりたいこと」に使うための、最後の一通です。">
   </section>
 
   <!-- 5日間を終えるころには -->
