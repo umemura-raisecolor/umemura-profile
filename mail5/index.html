@@ -283,7 +283,7 @@
     box-sizing: border-box;
     display: flex;
     align-items: flex-start;
-    gap: calc(var(--u) * 26);
+    gap: calc(var(--u) * 8);
     margin: calc(var(--u) * 18) calc(var(--u) * 96) calc(var(--u) * 34);
     padding: calc(var(--u) * 40) calc(var(--u) * 44);
     background: #f9f5e9;
@@ -350,6 +350,14 @@
     color: #fff;
     padding: 0;
   }
+  .join-links {
+    position: absolute; left: 0; right: 0; top: calc(var(--u) * 2140);
+    display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 8);
+    font-family: var(--sans); font-size: max(13px, calc(var(--u) * 40)); letter-spacing: .06em; text-align: center;
+  }
+  .join-links a { color: var(--gold-light); text-decoration: none; padding: 4px 8px; -webkit-tap-highlight-color: rgba(232,207,160,.25); }
+  .join-links a:hover { color: #fff; }
+  .join-links a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
   .join-form { position: absolute; inset: 0; }
   .join-form input#n,
   .join-form input#m {
@@ -532,6 +540,7 @@
       <button class="join-btn" type="submit">無料で講座を受け取る</button>
       <p id="msg" role="status" aria-live="polite"></p>
     </form>
+    <p class="join-links"><a href="https://umemura-raisecolor.github.io/raisecolor/" target="_blank" rel="noopener">ホームページはこちら</a><a href="mailto:umemura@raisecolor.net">umemura@raisecolor.net</a></p>
   </section>
 </main>
 
